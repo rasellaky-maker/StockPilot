@@ -10,5 +10,20 @@
     <Compile Update="Forms\MainPanel.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Pages\CreateCoinPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Pages\MarketPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Pages\MyCoinsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Pages\PriceChartControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Pages\ThemedButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
   </ItemGroup>
 </Project>

@@ -1,0 +1,14 @@
+E:\pojekts\sep\release\StockPilotWinFormsApp.pdb
+E:\pojekts\sep\release\appsetting.json
+E:\pojekts\sep\release\Icons\coin.png
+E:\pojekts\sep\release\Icons\key.png
+E:\pojekts\sep\release\Icons\market.png
+E:\pojekts\sep\release\Icons\plus.png
+E:\pojekts\sep\release\Icons\portfolio.png
+E:\pojekts\sep\release\Icons\stockpilot_icon.png
+E:\pojekts\sep\release\Icons\user.png
+E:\pojekts\sep\release\libHarfBuzzSharp.pdb
+E:\pojekts\sep\release\libSkiaSharp.pdb
+E:\pojekts\sep\release\BO.pdb
+E:\pojekts\sep\release\view.pdb
+E:\pojekts\sep\release\StockPilotWinFormsApp.exe

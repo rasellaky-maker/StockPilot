@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "fqhBXNC0LrA=",
+  "dgSpecHash": "Zo5Bf5FlM1E=",
   "success": true,
   "projectFilePath": "E:\\pojekts\\sep\\gui\\StockPilotWinFormsApp\\StockPilotWinFormsApp\\StockPilotWinFormsApp.csproj",
   "expectedPackageFiles": [
@@ -10,6 +10,7 @@
     "C:\\Users\\rasel\\.nuget\\packages\\livechartscore\\2.2.0\\livechartscore.2.2.0.nupkg.sha512",
     "C:\\Users\\rasel\\.nuget\\packages\\livechartscore.skiasharpview\\2.2.0\\livechartscore.skiasharpview.2.2.0.nupkg.sha512",
     "C:\\Users\\rasel\\.nuget\\packages\\livechartscore.skiasharpview.winforms\\2.2.0\\livechartscore.skiasharpview.winforms.2.2.0.nupkg.sha512",
+    "C:\\Users\\rasel\\.nuget\\packages\\microsoft.net.illink.tasks\\8.0.33\\microsoft.net.illink.tasks.8.0.33.nupkg.sha512",
     "C:\\Users\\rasel\\.nuget\\packages\\opentk\\3.1.0\\opentk.3.1.0.nupkg.sha512",
     "C:\\Users\\rasel\\.nuget\\packages\\opentk.glcontrol\\3.1.0\\opentk.glcontrol.3.1.0.nupkg.sha512",
     "C:\\Users\\rasel\\.nuget\\packages\\skiasharp\\3.119.2\\skiasharp.3.119.2.nupkg.sha512",
@@ -17,7 +18,10 @@
     "C:\\Users\\rasel\\.nuget\\packages\\skiasharp.nativeassets.macos\\3.119.2\\skiasharp.nativeassets.macos.3.119.2.nupkg.sha512",
     "C:\\Users\\rasel\\.nuget\\packages\\skiasharp.nativeassets.win32\\3.119.2\\skiasharp.nativeassets.win32.3.119.2.nupkg.sha512",
     "C:\\Users\\rasel\\.nuget\\packages\\skiasharp.views.desktop.common\\3.119.2\\skiasharp.views.desktop.common.3.119.2.nupkg.sha512",
-    "C:\\Users\\rasel\\.nuget\\packages\\skiasharp.views.windowsforms\\3.119.2\\skiasharp.views.windowsforms.3.119.2.nupkg.sha512"
+    "C:\\Users\\rasel\\.nuget\\packages\\skiasharp.views.windowsforms\\3.119.2\\skiasharp.views.windowsforms.3.119.2.nupkg.sha512",
+    "C:\\Users\\rasel\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\8.0.33\\microsoft.netcore.app.runtime.win-x64.8.0.33.nupkg.sha512",
+    "C:\\Users\\rasel\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\8.0.33\\microsoft.windowsdesktop.app.runtime.win-x64.8.0.33.nupkg.sha512",
+    "C:\\Users\\rasel\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\8.0.33\\microsoft.aspnetcore.app.runtime.win-x64.8.0.33.nupkg.sha512"
   ],
   "logs": [
     {

@@ -30,7 +30,7 @@ namespace BLL.CoreServisecs
             {
                 try
                 {
-                    var updated = await _coinService.RandomizeValuesAsync(3m);
+                    var updated = await _coinService.RandomizeValuesAsync(0.2m);
 
                     _logger.LogInformation(
                         "Updated coins: {Count}", updated);

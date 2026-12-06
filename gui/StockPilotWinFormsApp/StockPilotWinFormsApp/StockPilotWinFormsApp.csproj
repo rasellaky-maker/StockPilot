@@ -15,10 +15,10 @@
 
   <ItemGroup>
     <Reference Include="BO">
-      <HintPath>..\..\..\core\VIEW\bin\Debug\net8.0-windows\BO.dll</HintPath>
+      <HintPath>E:\pojekts\sep\core\VIEW\bin\Debug\net8.0-windows\BO.dll</HintPath>
     </Reference>
     <Reference Include="view">
-      <HintPath>..\..\..\core\VIEW\bin\Debug\net8.0-windows\view.dll</HintPath>
+      <HintPath>E:\pojekts\sep\core\VIEW\bin\Debug\net8.0-windows\view.dll</HintPath>
     </Reference>
   </ItemGroup>
 
@@ -53,7 +53,16 @@
     <None Update="Icons\portfolio.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Icons\stockpilot_icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Icons\stockpilot_icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Icons\plus.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Icons\market.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Icons\user.png">

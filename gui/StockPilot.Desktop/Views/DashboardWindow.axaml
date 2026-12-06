@@ -1,0 +1,637 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="StockPilot.Desktop.Views.DashboardWindow"
+        x:CompileBindings="False"
+        Title="StockPilot"
+        Width="1280"
+        Height="800"
+        MinWidth="1000"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Icon="avares://StockPilot.Desktop/img/app_icon.png"
+        Background="#080B10">
+
+  <Window.Resources>
+    <x:Double x:Key="ListBoxItemSelectionIndicatorWidth">0</x:Double>
+  </Window.Resources>
+
+  <Window.Styles>
+    <!-- ===== sidebar navigation ===== -->
+    <Style Selector="Button.nav">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#8C98A9"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="16,12"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="12,0,12,4"/>
+    </Style>
+    <Style Selector="Button.nav Image"><Setter Property="Opacity" Value="0.5"/></Style>
+    <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#141D23"/>
+      <Setter Property="Foreground" Value="#F1F5F9"/>
+    </Style>
+    <Style Selector="Button.nav:pointerover Image"><Setter Property="Opacity" Value="0.9"/></Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background" Value="#16281A"/>
+      <Setter Property="Foreground" Value="#B6FA64"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.nav.active Image"><Setter Property="Opacity" Value="1"/></Style>
+    <Style Selector="Button.nav.active:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#16281A"/>
+      <Setter Property="Foreground" Value="#B6FA64"/>
+    </Style>
+
+    <Style Selector="Button.logout">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#F08A7E"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="16,12"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="12,0,12,16"/>
+    </Style>
+    <Style Selector="Button.logout:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#2A1714"/>
+      <Setter Property="Foreground" Value="#F08A7E"/>
+    </Style>
+
+    <!-- ===== buttons ===== -->
+    <Style Selector="Button.action">
+      <Setter Property="Background" Value="#1A222D"/>
+      <Setter Property="Foreground" Value="#F1F5F9"/>
+      <Setter Property="Padding" Value="14,9"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.action:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#26303E"/>
+    </Style>
+
+    <Style Selector="Button.buy">
+      <Setter Property="Background" Value="#B6FA64"/>
+      <Setter Property="Foreground" Value="#10150D"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="20,11"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.buy:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#C8FF85"/>
+      <Setter Property="Foreground" Value="#10150D"/>
+    </Style>
+    <Style Selector="Button.sell">
+      <Setter Property="Background" Value="#2A1714"/>
+      <Setter Property="Foreground" Value="#F08A7E"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="20,11"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.sell:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#3A1E1B"/>
+      <Setter Property="Foreground" Value="#F08A7E"/>
+    </Style>
+
+    <Style Selector="Button.range">
+      <Setter Property="Background" Value="#080B10"/>
+      <Setter Property="Foreground" Value="#8C98A9"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.range.active">
+      <Setter Property="Background" Value="#16281A"/>
+      <Setter Property="Foreground" Value="#B6FA64"/>
+    </Style>
+    <Style Selector="Button.range.active:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#16281A"/>
+      <Setter Property="Foreground" Value="#B6FA64"/>
+    </Style>
+
+    <Style Selector="Button.card">
+      <Setter Property="Background" Value="#0E141C"/>
+      <Setter Property="BorderBrush" Value="#1B2430"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="Padding" Value="18"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.card:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#131C25"/>
+      <Setter Property="BorderBrush" Value="#B6FA64"/>
+    </Style>
+
+    <!-- ===== surfaces / text ===== -->
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="#0E141C"/>
+      <Setter Property="BorderBrush" Value="#1B2430"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="Padding" Value="20"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#6B778A"/>
+    </Style>
+    <Style Selector="TextBlock.th">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="#6B778A"/>
+    </Style>
+
+    <Style Selector="TextBox.search">
+      <Setter Property="Background" Value="#0E141C"/>
+      <Setter Property="Foreground" Value="#F1F5F9"/>
+      <Setter Property="CaretBrush" Value="#B6FA64"/>
+      <Setter Property="BorderBrush" Value="#1B2430"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="12,9"/>
+      <Setter Property="MinHeight" Value="40"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+
+    <!-- ===== list rows ===== -->
+    <Style Selector="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="16,12"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+      <Setter Property="Background" Value="#0E141C"/>
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#141D26"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="#16281A"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#16281A"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ Rectangle#SelectionIndicator">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+    <Style Selector="ListBoxItem /template/ Border#SelectionIndicator">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="250,*">
+
+    <!-- ================= SIDEBAR ================= -->
+    <Border Grid.Column="0"
+            Background="#0B1017"
+            BorderBrush="#1B2430"
+            BorderThickness="0,0,1,0">
+      <DockPanel>
+
+        <StackPanel DockPanel.Dock="Top"
+                    Orientation="Horizontal"
+                    Margin="22,26,20,10"
+                    Spacing="12">
+          <Border Width="40" Height="40" CornerRadius="10" ClipToBounds="True">
+            <Image Source="avares://StockPilot.Desktop/img/stockpilot_icon.png" Width="40" Height="40" RenderOptions.BitmapInterpolationMode="HighQuality"/>
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="0">
+            <TextBlock Text="StockPilot" FontSize="17" FontWeight="Bold" Foreground="#B6FA64"/>
+            <TextBlock Text="Virtual exchange" FontSize="11" Foreground="#6B778A"/>
+          </StackPanel>
+        </StackPanel>
+
+        <TextBlock DockPanel.Dock="Top"
+                   Text="MENU"
+                   Classes="label"
+                   Margin="28,22,20,10"/>
+
+        <StackPanel DockPanel.Dock="Top" Spacing="2">
+          <Button x:Name="BtnPortfolio" Classes="nav active" Click="Portfolio_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Image Source="avares://StockPilot.Desktop/img/portfolio.png" Width="20" Height="20" />
+              <TextBlock Text="Portfolio" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnMarket" Classes="nav" Click="Market_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Image Source="avares://StockPilot.Desktop/img/market.png" Width="20" Height="20" />
+              <TextBlock Text="Market" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnCreateCoin" Classes="nav" Click="CreateCoin_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Image Source="avares://StockPilot.Desktop/img/plus.png" Width="20" Height="20" />
+              <TextBlock Text="Create Coin" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnMyCoins" Classes="nav" Click="MyCoins_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Image Source="avares://StockPilot.Desktop/img/coin.png" Width="20" Height="20" />
+              <TextBlock Text="My Coins" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <Button DockPanel.Dock="Bottom" Classes="logout" Click="Logout_Click">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Image Source="avares://StockPilot.Desktop/img/logout.png" Width="20" Height="20" />
+            <TextBlock Text="Logout" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+
+        <Border/>
+      </DockPanel>
+    </Border>
+
+    <!-- ================= MAIN ================= -->
+    <Grid Grid.Column="1" RowDefinitions="76,*">
+
+      <!-- TOP BAR -->
+      <Border Grid.Row="0"
+              Background="#080B10"
+              BorderBrush="#1B2430"
+              BorderThickness="0,0,0,1"
+              Padding="32,0">
+        <Grid ColumnDefinitions="*,Auto">
+
+          <TextBlock x:Name="PageTitle"
+                     Text="Portfolio"
+                     FontSize="24"
+                     FontWeight="Bold"
+                     Foreground="#F1F5F9"
+                     VerticalAlignment="Center"/>
+
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+
+            <Border Background="#0E141C"
+                    BorderBrush="#1B2430"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="14,8"
+                    VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <Image Source="avares://StockPilot.Desktop/img/coin.png" Width="22" Height="22" VerticalAlignment="Center"/>
+                <StackPanel Spacing="0">
+                  <TextBlock Text="BALANCE" Classes="label" FontSize="10"/>
+                  <TextBlock x:Name="BalanceText"
+                             Text="0,00 €"
+                             FontSize="15"
+                             FontWeight="Bold"
+                             Foreground="#B6FA64"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock x:Name="UsernameText"
+                         Text="User"
+                         FontSize="14"
+                         FontWeight="SemiBold"
+                         Foreground="#F1F5F9"
+                         VerticalAlignment="Center"/>
+              <Border Width="42" Height="42" CornerRadius="21" Background="#B6FA64">
+                <TextBlock x:Name="AvatarLetter"
+                           Text="?"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#10150D"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- CONTENT -->
+      <Grid Grid.Row="1" Margin="32,28,32,24">
+
+        <!-- ========== PORTFOLIO ========== -->
+        <Grid x:Name="PagePortfolio" IsVisible="True" RowDefinitions="Auto,Auto,*">
+
+          <Grid ColumnDefinitions="*,*,*" ColumnSpacing="16" Margin="0,0,0,28">
+            <Border Classes="panel" Grid.Column="0">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="PORTFOLIO VALUE" Classes="label"/>
+                  <TextBlock x:Name="PortfolioTotalText" Text="0,00 €" FontSize="26" FontWeight="Bold" Foreground="#B6FA64"/>
+                </StackPanel>
+                <Image Source="avares://StockPilot.Desktop/img/portfolio.png" Width="30" Height="30" Grid.Column="1" VerticalAlignment="Top" Opacity="0.8"/>
+              </Grid>
+            </Border>
+            <Border Classes="panel" Grid.Column="1">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="CASH" Classes="label"/>
+                  <TextBlock x:Name="CashText" Text="0,00 €" FontSize="26" FontWeight="Bold" Foreground="#F1F5F9"/>
+                </StackPanel>
+                <Image Source="avares://StockPilot.Desktop/img/coin.png" Width="30" Height="30" Grid.Column="1" VerticalAlignment="Top" Opacity="0.8"/>
+              </Grid>
+            </Border>
+            <Border Classes="panel" Grid.Column="2">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="COINS OWNED" Classes="label"/>
+                  <TextBlock x:Name="CoinCountText" Text="0" FontSize="26" FontWeight="Bold" Foreground="#F1F5F9"/>
+                </StackPanel>
+                <Image Source="avares://StockPilot.Desktop/img/market.png" Width="30" Height="30" Grid.Column="1" VerticalAlignment="Top" Opacity="0.8"/>
+              </Grid>
+            </Border>
+          </Grid>
+
+          <TextBlock Grid.Row="1" Text="Your coins" FontSize="16" FontWeight="SemiBold" Foreground="#F1F5F9" Margin="0,0,0,14"/>
+
+          <ScrollViewer Grid.Row="2"
+                        HorizontalScrollBarVisibility="Disabled"
+                        VerticalScrollBarVisibility="Auto">
+            <Grid>
+              <StackPanel x:Name="PortfolioEmptyBox" Spacing="12" Margin="0,60,0,0"
+                          HorizontalAlignment="Center" VerticalAlignment="Top">
+                <Image Source="avares://StockPilot.Desktop/img/coin.png" Width="56" Height="56" HorizontalAlignment="Center" Opacity="0.35"/>
+                <TextBlock x:Name="PortfolioEmpty"
+                           Text="You don't own any coins yet. Open the market to buy your first one."
+                           FontSize="14"
+                           Foreground="#8C98A9"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           MaxWidth="360"/>
+              </StackPanel>
+
+              <ItemsControl x:Name="AssetsList">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel/>
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="card"
+                            Tag="{Binding CoinId}"
+                            Click="OpenCoin_Click"
+                            Width="270"
+                            Margin="0,0,16,16"
+                            HorizontalContentAlignment="Stretch">
+                      <StackPanel Spacing="14">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                          <Border Width="36" Height="36" CornerRadius="18" Background="#14201A" ClipToBounds="True">
+                      <Grid>
+                        <Image Source="{Binding Icon}" IsVisible="{Binding HasIcon}" Stretch="Uniform" Margin="1"/>
+                        <TextBlock Text="{Binding Initial}" IsVisible="{Binding NoIcon}" FontSize="15" FontWeight="Bold" Foreground="#B6FA64" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Grid>
+                    </Border>
+                          <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="#F1F5F9" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Spacing="2">
+                          <TextBlock Text="{Binding TotalText}" FontSize="24" FontWeight="Bold" Foreground="#B6FA64"/>
+                          <TextBlock Text="{Binding QuantityText}" FontSize="12" Foreground="#8C98A9"/>
+                        </StackPanel>
+                        <TextBlock Text="Open chart  →" FontSize="11" Foreground="#6B778A"/>
+                      </StackPanel>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+          </ScrollViewer>
+        </Grid>
+
+        <!-- ========== MARKET ========== -->
+        <Grid x:Name="PageMarket" IsVisible="False" ColumnDefinitions="*,410">
+
+          <Grid Grid.Column="0" RowDefinitions="Auto,*" Margin="0,0,24,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,0,0,18">
+              <Grid>
+                <TextBox x:Name="SearchBox"
+                         Classes="search"
+                         Padding="42,9,12,9"
+                         PlaceholderText="Search coins…"/>
+                <Image Source="avares://StockPilot.Desktop/img/search.png" Width="18" Height="18" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="14,0,0,0" Opacity="0.7" IsHitTestVisible="False"/>
+              </Grid>
+              <Button Grid.Column="1" Classes="action" Click="Refresh_Click" VerticalAlignment="Stretch">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Image Source="avares://StockPilot.Desktop/img/refresh.png" Width="16" Height="16" VerticalAlignment="Center"/>
+                  <TextBlock Text="Refresh" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </Grid>
+
+            <Grid Grid.Row="1" RowDefinitions="Auto,*">
+              <Grid ColumnDefinitions="52,*,90,130" Margin="16,0,16,10">
+              <TextBlock Grid.Column="1" Text="COIN" Classes="th"/>
+              <TextBlock Grid.Column="2" Text="BUYERS" Classes="th"/>
+              <TextBlock Grid.Column="3" Text="PRICE" Classes="th" HorizontalAlignment="Right"/>
+            </Grid>
+              <ListBox x:Name="MarketGrid"
+                       Grid.Row="1"
+                       Background="Transparent"
+                       BorderThickness="0"
+                       SelectionChanged="MarketGrid_SelectionChanged">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                  <Grid ColumnDefinitions="52,*,90,130">
+                    <Border Width="36" Height="36" CornerRadius="18" Background="#14201A" HorizontalAlignment="Left" ClipToBounds="True">
+                      <Grid>
+                        <Image Source="{Binding Icon}" IsVisible="{Binding HasIcon}" Stretch="Uniform" Margin="1"/>
+                        <TextBlock Text="{Binding Initial}" IsVisible="{Binding NoIcon}" FontSize="15" FontWeight="Bold" Foreground="#B6FA64" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Grid>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                      <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="#F1F5F9"/>
+                      <TextBlock Text="{Binding Id, StringFormat='ID {0}'}" FontSize="11" Foreground="#6B778A"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="{Binding NumberOfBuyers}" FontSize="13" Foreground="#8C98A9" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="3" Text="{Binding Value, StringFormat='{}{0:N2} €'}" FontSize="14" FontWeight="Bold" Foreground="#B6FA64" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                  </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Grid>
+          </Grid>
+
+          <!-- coin details: chart + trade -->
+          <Border Grid.Column="1" Classes="panel" Padding="22">
+            <Grid>
+              <StackPanel x:Name="SelectCoinHint" Spacing="12" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Image Source="avares://StockPilot.Desktop/img/market.png" Width="48" Height="48" HorizontalAlignment="Center" Opacity="0.35"/>
+                <TextBlock Text="Select a coin to see its price chart and trade it."
+                           Foreground="#8C98A9"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           MaxWidth="240"/>
+              </StackPanel>
+
+              <ScrollViewer x:Name="CoinDetail" IsVisible="False" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="16" Margin="0,0,4,0">
+
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Border Width="46" Height="46" CornerRadius="23" Background="#14201A" ClipToBounds="True">
+                      <Grid>
+                        <Image x:Name="CoinIconImage" Stretch="Uniform" Margin="1" IsVisible="False"/>
+                        <TextBlock x:Name="CoinIconLetter" FontSize="20" FontWeight="Bold" Foreground="#B6FA64" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Grid>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center" Spacing="0">
+                      <TextBlock x:Name="CoinTitle" FontSize="20" FontWeight="Bold" Foreground="#F1F5F9"/>
+                      <TextBlock x:Name="CoinMeta" FontSize="12" Foreground="#8C98A9" TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </StackPanel>
+
+                  <TextBlock x:Name="CoinPrice" FontSize="32" FontWeight="Bold" Foreground="#B6FA64"/>
+
+                  <!-- Wrap both control groups so they never collide in narrow windows. -->
+                  <WrapPanel Orientation="Horizontal">
+                    <StackPanel x:Name="RangeButtons" Orientation="Horizontal" Spacing="6" Margin="0,0,12,6">
+                      <Button Classes="range active" Content="1H"  Tag="1h"  Click="Range_Click"/>
+                      <Button Classes="range"        Content="24H" Tag="24h" Click="Range_Click"/>
+                      <Button Classes="range"        Content="7D"  Tag="7d"  Click="Range_Click"/>
+                      <Button Classes="range"        Content="30D" Tag="30d" Click="Range_Click"/>
+                    </StackPanel>
+                    <StackPanel x:Name="ChartTypeButtons" Orientation="Horizontal" Spacing="6" Margin="0,0,0,6">
+                      <Button Classes="range active" Content="Candles" Tag="candles" Click="ChartType_Click"/>
+                      <Button Classes="range"        Content="Line"    Tag="line"    Click="ChartType_Click"/>
+                      <Button Classes="range" Content="⛶" ToolTip.Tip="Open chart fullscreen" Click="ChartFullscreen_Click"/>
+                    </StackPanel>
+                  </WrapPanel>
+
+                  <Border Height="210" Background="#080B10" BorderBrush="#1B2430" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+                    <Grid x:Name="ChartHostGrid">
+                      <Canvas x:Name="ChartCanvas" PointerWheelChanged="ChartCanvas_PointerWheelChanged">
+                        <Path x:Name="ChartGrid" Stroke="#18202B" StrokeThickness="1"/>
+                        <Path x:Name="ChartArea"/>
+                        <Path x:Name="CandleDown" Fill="#F08A7E" Stroke="#F08A7E" StrokeThickness="1"/>
+                        <Path x:Name="CandleUp" Fill="#B6FA64" Stroke="#B6FA64" StrokeThickness="1"/>
+                        <Path x:Name="ChartLine" StrokeThickness="2.5" StrokeJoin="Round"/>
+                      </Canvas>
+                      <TextBlock x:Name="ChartEmpty"
+                                 Text="Loading chart…"
+                                 Foreground="#6B778A"
+                                 FontSize="12"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"/>
+                    </Grid>
+                  </Border>
+
+                  <Grid ColumnDefinitions="*,*,*" Margin="2,-8,2,0">
+                    <TextBlock x:Name="ChartTimeStart" Grid.Column="0" FontSize="11" Foreground="#6B778A"/>
+                    <TextBlock x:Name="ChartTimeMid"   Grid.Column="1" FontSize="11" Foreground="#6B778A" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="ChartTimeEnd"   Grid.Column="2" FontSize="11" Foreground="#6B778A" HorizontalAlignment="Right"/>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="*,*,*">
+                    <TextBlock x:Name="ChartLow"    Grid.Column="0" FontSize="12" Foreground="#8C98A9"/>
+                    <TextBlock x:Name="ChartHigh"   Grid.Column="1" FontSize="12" Foreground="#8C98A9" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="ChartChange" Grid.Column="2" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                  </Grid>
+
+                  <Border Height="1" Background="#1B2430"/>
+
+                  <TextBlock x:Name="OwnedText" FontSize="13" Foreground="#F1F5F9"/>
+
+                  <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <TextBox x:Name="QtyBox" Classes="search" Text="1" PlaceholderText="Quantity"/>
+                    <Button x:Name="BtnBuy"  Grid.Column="1" Classes="buy"  Content="Buy"  Click="Buy_Click"/>
+                    <Button x:Name="BtnSell" Grid.Column="2" Classes="sell" Content="Sell" Click="Sell_Click"/>
+                  </Grid>
+
+                  <TextBlock x:Name="TradeStatus" FontSize="12" TextWrapping="Wrap"/>
+                </StackPanel>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+        </Grid>
+
+        <!-- ========== CREATE COIN ========== -->
+        <Border x:Name="PageCreateCoin" Classes="panel" IsVisible="False"
+                MaxWidth="520" Padding="28"
+                HorizontalAlignment="Left" VerticalAlignment="Top">
+          <StackPanel Spacing="16">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Image Source="avares://StockPilot.Desktop/img/plus.png" Width="30" Height="30" VerticalAlignment="Center"/>
+              <TextBlock Text="Create a new coin" FontSize="20" FontWeight="Bold" Foreground="#F1F5F9" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="AvailableText" FontSize="13" Foreground="#8C98A9" TextWrapping="Wrap"/>
+
+            <StackPanel Spacing="6">
+              <TextBlock Text="NAME" Classes="label"/>
+              <TextBox x:Name="NewCoinName" Classes="search" PlaceholderText="e.g. MoonCoin"/>
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <TextBlock Text="START PRICE (EUR)" Classes="label"/>
+              <TextBox x:Name="NewCoinPrice" Classes="search" PlaceholderText="e.g. 10"/>
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <TextBlock Text="IMAGE URL (OPTIONAL)" Classes="label"/>
+              <TextBox x:Name="NewCoinImage" Classes="search" PlaceholderText="https://…"/>
+            </StackPanel>
+
+            <Button x:Name="BtnCreateSubmit" Classes="buy" Content="Create coin" Click="CreateCoinSubmit_Click" HorizontalAlignment="Left"/>
+            <TextBlock x:Name="CreateStatus" FontSize="12" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+
+        <!-- ========== MY COINS ========== -->
+        <Grid x:Name="PageMyCoins" IsVisible="False" RowDefinitions="Auto,*">
+          <StackPanel Spacing="6" Margin="0,0,0,18">
+            <TextBlock Text="Coins you created" FontSize="16" FontWeight="SemiBold" Foreground="#F1F5F9"/>
+            <TextBlock x:Name="MyCoinsEmpty"
+                       Text="You haven't created any coins yet."
+                       FontSize="13"
+                       Foreground="#8C98A9"
+                       IsVisible="False"/>
+          </StackPanel>
+
+          <Grid Grid.Row="1" RowDefinitions="Auto,*">
+            <Grid ColumnDefinitions="52,*,90,130" Margin="16,0,16,10">
+              <TextBlock Grid.Column="1" Text="COIN" Classes="th"/>
+              <TextBlock Grid.Column="2" Text="BUYERS" Classes="th"/>
+              <TextBlock Grid.Column="3" Text="PRICE" Classes="th" HorizontalAlignment="Right"/>
+            </Grid>
+            <ScrollViewer Grid.Row="1">
+              <ItemsControl x:Name="MyCoinsGrid">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Padding="16,12" Margin="0,0,0,6" CornerRadius="12" Background="#0E141C">
+                  <Grid ColumnDefinitions="52,*,90,130">
+                    <Border Width="36" Height="36" CornerRadius="18" Background="#14201A" HorizontalAlignment="Left" ClipToBounds="True">
+                      <Grid>
+                        <Image Source="{Binding Icon}" IsVisible="{Binding HasIcon}" Stretch="Uniform" Margin="1"/>
+                        <TextBlock Text="{Binding Initial}" IsVisible="{Binding NoIcon}" FontSize="15" FontWeight="Bold" Foreground="#B6FA64" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Grid>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                      <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="#F1F5F9"/>
+                      <TextBlock Text="{Binding Id, StringFormat='ID {0}'}" FontSize="11" Foreground="#6B778A"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="{Binding NumberOfBuyers}" FontSize="13" Foreground="#8C98A9" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="3" Text="{Binding Value, StringFormat='{}{0:N2} €'}" FontSize="14" FontWeight="Bold" Foreground="#B6FA64" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                  </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </Grid>
+
+        <TextBlock x:Name="StatusText"
+                   VerticalAlignment="Bottom"
+                   Foreground="#F08A7E"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Margin="0,12,0,0"/>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

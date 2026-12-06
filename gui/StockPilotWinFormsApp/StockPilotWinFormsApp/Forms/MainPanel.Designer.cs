@@ -28,10 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainPanel));
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainPanel));
             panelSidebar = new Panel();
+            pictureBoxLogout = new PictureBox();
             pictureBoxMarket = new PictureBox();
             pictureBoxPortfolio = new PictureBox();
             panelSidebarLine = new Panel();
@@ -61,8 +62,8 @@
             labelUserName = new Label();
             labelPageTitle = new Label();
             panelTopLine = new Panel();
-            pictureBoxLogout = new PictureBox();
             panelSidebar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogout).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxMarket).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxPortfolio).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureLogo).BeginInit();
@@ -77,7 +78,6 @@
             panelSearchInner.SuspendLayout();
             panelTopBar.SuspendLayout();
             panelUser.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxLogout).BeginInit();
             SuspendLayout();
             // 
             // panelSidebar
@@ -98,6 +98,18 @@
             panelSidebar.Name = "panelSidebar";
             panelSidebar.Size = new Size(240, 760);
             panelSidebar.TabIndex = 1;
+            // 
+            // pictureBoxLogout
+            // 
+            pictureBoxLogout.BackColor = Color.White;
+            pictureBoxLogout.Image = (Image)resources.GetObject("pictureBoxLogout.Image");
+            pictureBoxLogout.Location = new Point(16, 698);
+            pictureBoxLogout.Name = "pictureBoxLogout";
+            pictureBoxLogout.Padding = new Padding(5);
+            pictureBoxLogout.Size = new Size(44, 46);
+            pictureBoxLogout.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBoxLogout.TabIndex = 9;
+            pictureBoxLogout.TabStop = false;
             // 
             // pictureBoxMarket
             // 
@@ -489,18 +501,6 @@
             panelTopLine.Size = new Size(1040, 1);
             panelTopLine.TabIndex = 2;
             // 
-            // pictureBoxLogout
-            // 
-            pictureBoxLogout.BackColor = Color.White;
-            pictureBoxLogout.Image = (Image)resources.GetObject("pictureBoxLogout.Image");
-            pictureBoxLogout.Location = new Point(16, 698);
-            pictureBoxLogout.Name = "pictureBoxLogout";
-            pictureBoxLogout.Padding = new Padding(5);
-            pictureBoxLogout.Size = new Size(44, 46);
-            pictureBoxLogout.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBoxLogout.TabIndex = 9;
-            pictureBoxLogout.TabStop = false;
-            // 
             // MainPanel
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -510,12 +510,14 @@
             Controls.Add(panelMain);
             Controls.Add(panelSidebar);
             Font = new Font("Segoe UI", 10F);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MinimumSize = new Size(1000, 640);
             Name = "MainPanel";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "StockPilot";
             FormClosing += MainPanel_FormClosing;
             panelSidebar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogout).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxMarket).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxPortfolio).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureLogo).EndInit();
@@ -532,7 +534,6 @@
             panelSearchInner.PerformLayout();
             panelTopBar.ResumeLayout(false);
             panelUser.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBoxLogout).EndInit();
             ResumeLayout(false);
         }
 

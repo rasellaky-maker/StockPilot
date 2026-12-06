@@ -249,32 +249,35 @@ namespace DAL
                 throw new InvalidOperationException("An error occurred while updating data in the database.", ex);
             }
         }
+
+
+
         public async Task<int> RandomizeValuesAsync(decimal maxPercent)
         {
-            try
-            {
-                using var conn = new MySqlConnection(_connectionString);
-                await conn.OpenAsync();
+            if (maxPercent <= 0 || maxPercent >= 100)
+                throw new ArgumentOutOfRangeException(nameof(maxPercent));
 
-                const string query = @"
-                    UPDATE coin
-                    SET value = GREATEST(0.01, ROUND(value * (1 + (RAND() * 2 - 1) * @p / 100), 2));
-                ";
+            await using var conn = new MySqlConnection(_connectionString);
+            await conn.OpenAsync();
 
-                using var cmd = new MySqlCommand(query, conn);
-                cmd.Parameters.Add("@p", MySqlDbType.Decimal).Value = maxPercent;
+            await using var cmd = new MySqlCommand(@"
+                UPDATE coin
+                SET value = GREATEST(
+                    0.16,                                          -- твой порог
+                    ROUND(
+                        value * (1 + (RAND() * 2 - 1) * (@p / 100.0)),
+                        8
+                    )
+                )
+                WHERE value > 0;
+            ", conn);
 
-                return await cmd.ExecuteNonQueryAsync();
-            }
-            catch (MySqlException ex)
-            {
-                throw new InvalidOperationException("The database service is unavailable.", ex);
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidOperationException("An error occurred while updating data in the database.", ex);
-            }
+            cmd.Parameters.Add("@p", MySqlDbType.Decimal).Value = maxPercent;
+
+            return await cmd.ExecuteNonQueryAsync();
         }
+
+
         /// <summary>
         /// Updates an existing coin in the database.
         /// </summary>

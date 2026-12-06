@@ -14,6 +14,7 @@ namespace view
     public class WinFormView
     {
         public event Action<int, string>? CoinSelected;
+        public event Action<Wallet>? WalletLoaded;
 
         private HttpSepClient.SepClient _client = null;
         public User localUser = null;
@@ -70,13 +71,6 @@ namespace view
                 response.User != null)
             {
                 localUser = response.User;
-
-                MessageBox.Show(
-                    $"Login successful!\nWelcome, {localUser.Username}!",
-                    (int)response.Status + " " + response.Status,
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
 
                 return localUser;
             }
@@ -156,7 +150,9 @@ namespace view
                 return;
             }
 
-            labelUserHint.Text = $"Balance: ${wallet.Balance:N2}";
+            labelUserHint.Text = $"Balance: {wallet.Balance:N2} €";
+
+            WalletLoaded?.Invoke(wallet);
 
             flowPortfolio.SuspendLayout();
 
@@ -164,7 +160,7 @@ namespace view
             {
                 var seen = new HashSet<int>();
 
-                foreach (UsersCoins uc in wallet.UsersCoins)
+                foreach (UsersCoins uc in wallet.UsersCoins.Where(u => u.Coin != null && u.Quantity > 0))
                 {
                     seen.Add(uc.Coin.Id);
 
@@ -310,5 +306,38 @@ namespace view
                 );
             }
         }
+            // ==============================
+        // PUBLIC DATA API (used by the pages of the WinForms app)
+        // ==============================
+
+        public Task<(HttpStatusCode Status, User? User, string? Error)> LoginAsync(string username, string password)
+            => _client.HttpLogn(new User(0, username, password, "", "", 0));
+
+        public Task<(HttpStatusCode Status, User? User, string? Error)> RegisterAsync(string username, string password, string email)
+            => _client.HttpSingIn(new User(0, username, password, "", email, 0));
+
+        public Task<(HttpStatusCode Status, List<Coin>? Coins, string? Error)> GetAllCoinsAsync()
+            => _client.HttpGetAll();
+
+        public Task<(HttpStatusCode Status, Wallet? Wallet, string? Error)> GetWalletAsync(int userId)
+            => _client.HttpGetWallet(userId);
+
+        public Task<(HttpStatusCode Status, List<Coin>? Coins, string? Error)> GetCreatedCoinsAsync(int userId)
+            => _client.HttpGetCreatedCoins(userId);
+
+        public Task<(HttpStatusCode Status, List<PricePoint>? Points, string? Error)> GetHistoryAsync(int coinId, string range)
+            => _client.HttpGetHistory(coinId, range);
+
+        public async Task<(HttpStatusCode Status, bool Ok, string? Error)> BuyAsync(int userId, int coinId, decimal quantity)
+        {
+            var r = await _client.HttpBuy(coinId, userId, quantity);
+            return (r.Status, r.Status == HttpStatusCode.OK, r.Error);
+        }
+
+        public Task<(HttpStatusCode Status, decimal SalePreis, string? Error)> SellAsync(int userId, int coinId, decimal quantity)
+            => _client.HttpSaleCoin(userId, coinId, quantity);
+
+        public Task<(HttpStatusCode Status, Coin? Coin, string? Error)> CreateCoinAsync(int userId, string name, decimal price, string? image)
+            => _client.HttpCreateCoin(userId, new Coin(0, name, price, 0, image, userId));
     }
 }

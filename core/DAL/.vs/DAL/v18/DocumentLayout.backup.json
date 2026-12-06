@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "E:\\pojekts\\sep\\core\\DAL\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A70E1762-0FEB-489E-B1E2-4D0793399130}|DAL.csproj|e:\\pojekts\\sep\\core\\dal\\coinrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A70E1762-0FEB-489E-B1E2-4D0793399130}|DAL.csproj|solutionrelative:coinrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A70E1762-0FEB-489E-B1E2-4D0793399130}|DAL.csproj|e:\\pojekts\\sep\\core\\dal\\userscoinsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A70E1762-0FEB-489E-B1E2-4D0793399130}|DAL.csproj|solutionrelative:userscoinsrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A70E1762-0FEB-489E-B1E2-4D0793399130}|DAL.csproj|e:\\pojekts\\sep\\core\\dal\\coinpricehistoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A70E1762-0FEB-489E-B1E2-4D0793399130}|DAL.csproj|solutionrelative:coinpricehistoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A70E1762-0FEB-489E-B1E2-4D0793399130}|DAL.csproj|e:\\pojekts\\sep\\core\\dal\\coinrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A70E1762-0FEB-489E-B1E2-4D0793399130}|DAL.csproj|solutionrelative:coinrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A70E1762-0FEB-489E-B1E2-4D0793399130}|DAL.csproj|e:\\pojekts\\sep\\core\\dal\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -30,36 +30,36 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "UsersCoinsRepository.cs",
               "DocumentMoniker": "E:\\pojekts\\sep\\core\\DAL\\UsersCoinsRepository.cs",
               "RelativeDocumentMoniker": "UsersCoinsRepository.cs",
               "ToolTip": "E:\\pojekts\\sep\\core\\DAL\\UsersCoinsRepository.cs",
               "RelativeToolTip": "UsersCoinsRepository.cs",
-              "ViewState": "AgIAAJABAAAAAAAAAAAcwJ0BAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAAI4BAAAAAAAAAAAIwLYBAABNAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T20:56:28.803Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-23T20:56:28.803Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "CoinRepository.cs",
               "DocumentMoniker": "E:\\pojekts\\sep\\core\\DAL\\CoinRepository.cs",
               "RelativeDocumentMoniker": "CoinRepository.cs",
               "ToolTip": "E:\\pojekts\\sep\\core\\DAL\\CoinRepository.cs",
               "RelativeToolTip": "CoinRepository.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAgwB8AAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAPwAAAAAAAAAAAAiwAUBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T20:56:28.83Z"
+              "WhenOpened": "2026-11-23T20:56:28.83Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "CoinPriceHistoryRepository.cs",
               "DocumentMoniker": "E:\\pojekts\\sep\\core\\DAL\\CoinPriceHistoryRepository.cs",
               "RelativeDocumentMoniker": "CoinPriceHistoryRepository.cs",
@@ -67,8 +67,7 @@
               "RelativeToolTip": "CoinPriceHistoryRepository.cs",
               "ViewState": "AgIAAEwAAAAAAAAAAAAkwF4AAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T20:56:28.832Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-23T20:56:28.832Z"
             },
             {
               "$type": "Document",

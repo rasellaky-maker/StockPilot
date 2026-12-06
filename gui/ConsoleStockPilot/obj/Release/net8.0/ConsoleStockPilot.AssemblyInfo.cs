@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ConsoleStockPilot")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+66b030126f544e0b13f0709274efbdefdebb043b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+52725e7c39850cea47c76e61dac1192adf183cd2")]
 [assembly: System.Reflection.AssemblyProductAttribute("ConsoleStockPilot")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ConsoleStockPilot")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

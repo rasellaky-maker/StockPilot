@@ -86,8 +86,8 @@ namespace view.Mapps
         {
             CoinName = name;
             _name.Text = name;
-            _details.Text = $"{quantity:0.####} pcs  \u00b7  ${price:N2} each";
-            _total.Text = $"${quantity * price:N2}";
+            _details.Text = $"{quantity:0.####} pcs  \u00b7  {price:N2} € each";
+            _total.Text = $"{quantity * price:N2} €";
 
             // price went up: green, went down: red, unchanged: colour stays
             if (_lastPrice.HasValue && price != _lastPrice.Value)

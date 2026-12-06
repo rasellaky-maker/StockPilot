@@ -33,7 +33,7 @@ namespace view.Mapps
             var currentPrice = new Label
             {
                 Text = points.Count > 0
-                    ? $"${points[^1].Price:N2}"
+                    ? $"{points[^1].Price:N2} €"
                     : "No price data",
                 Font = new Font("Segoe UI", 16, FontStyle.Bold),
                 ForeColor = Color.FromArgb(182, 250, 100),
@@ -71,7 +71,7 @@ namespace view.Mapps
             {
                 new Axis
                 {
-                    Name = "Price ($)"
+                    Name = "Price (€)"
                 }
             };
 

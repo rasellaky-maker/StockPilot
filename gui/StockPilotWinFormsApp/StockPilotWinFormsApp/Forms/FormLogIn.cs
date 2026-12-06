@@ -1,4 +1,4 @@
-using StockPilotWinFormsApp.Forms;
+﻿using StockPilotWinFormsApp.Forms;
 using System.Xml.Serialization;
 using view;
 using VIEW;
@@ -10,9 +10,8 @@ namespace StockPilotWinFormsApp
         private WinFormView _view = null;
         public FormLogIn()
         {
-            this.Show();
             InitializeComponent();
-            _view = new WinFormView("https://localhost:7132/", labelFehler);
+            _view = new WinFormView("https://stockpilott.runasp.net/", labelFehler);
 
             var green = Color.FromArgb(182, 250, 100);
             var gray = Color.FromArgb(32, 41, 54);
